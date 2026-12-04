@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/api/cars"
+method: POST
+headers:
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "brand": "Mercedes",
+      "model": "C300",
+      "year": 2025,
+      "price": 52000,
+      "mileage": 0,
+      "fuelType": "Gasoline",
+      "transmission": "Automatic",
+      "condition": "New",
+      "color": "Silver",
+      "description": "Luxury sedan",
+      "isFeatured": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const data = pm.response.json();
+      if (data.car) pm.collectionVariables.set('carId', data.car._id);
+order: 3000

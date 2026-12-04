@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/cars/{{carId}}/availability"
+method: PATCH
+headers:
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{ "isAvailable": false }'
+order: 4000

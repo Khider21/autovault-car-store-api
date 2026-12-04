@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/cars?brand=BMW&minPrice=10000&sort=price_asc&page=1&limit=10"
+method: GET
+order: 1000

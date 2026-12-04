@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/test-drives/{{testDriveId}}/status"
+method: PATCH
+headers:
+  Authorization: Bearer {{adminToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: '{ "status": "Approved" }'
+order: 4000
